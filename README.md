@@ -1,22 +1,42 @@
 # reading-companion
 
-基于 [`zhaohongxuan/obsidian-weread-plugin`](https://github.com/zhaohongxuan/obsidian-weread-plugin)（`v3.8.1`，MIT License）进行二次开发的读书辅助插件。
+基于 [`zhaohongxuan/obsidian-weread-plugin`](https://github.com/zhaohongxuan/obsidian-weread-plugin)（`v3.8.1`，MIT License）进行二次开发的 Obsidian 微信读书伴读插件。
 
-## 当前状态
+## 已实现功能
 
-- 阶段：已确定二次开发基线，待体验原版 `3.8.1` 后明确具体改动点
-- 仓库可见性：公开（Public）
-- 上游基线：`zhaohongxuan/obsidian-weread-plugin` tag `3.8.1`（commit `2ce79bee582926bb5e39758df753c1266fee0326`）
+在保留上游 `3.8.1` 全部同步、书架、统计、收藏与分享卡片能力的基础上，新增 `src/companion/` 伴读模块：
 
-## 核心场景与待优化方向
+1. **增量「新鲜想法」检测**（`src/companion/tracker.ts`、`src/companion/thoughtScanner.ts`）
+   - 自动扫描最近更新的微信读书笔记本，拉取新写下的个人想法与留言。
+   - 按时间窗口（默认最近 7 天，填 `0` 为不限）和已对谈状态过滤，避免重复打扰。
+   - 支持「仅看未对谈」开关与手动「标记已对谈 / 取消已对谈」。
+2. **上下文与公众想法自动拼装**（`src/companion/contextBuilder.ts`）
+   - 自动拼装书名、作者、章节、原文划线、你的想法。
+   - 支持通过 Agent API（`/book/readreviews`）按需拉取同一划线下的高赞其他读者想法。
+   - 支持「复制上下文」一键复制到剪贴板，未配置 AI API Key 时也可直接丢给外部 AI 聊。
+3. **内置 AI 伴读多轮对谈**（`src/companion/aiClient.ts`、`src/companion/companionModal.ts`）
+   - 兼容任意 OpenAI `/chat/completions` 接口（可在设置页配置 Base URL、API Key、模型名与系统提示词）。
+   - 默认系统提示词以「读过同一本书的朋友」口吻接话并自然抛出 1 个追问。
+   - 提供左侧 Ribbon 图标入口与命令 `打开新鲜想法伴读`（`open-reading-companion`）。
+4. **对谈结果回写读书笔记**（`src/companion/noteWriter.ts`）
+   - 将原文划线、你的想法、公众想法与 AI 对谈整理为 Obsidian Callout（`> [!quote] 伴读对谈 · ...`）。
+   - 支持「追加到原书籍笔记」（未找到原笔记时自动转为独立对谈笔记）和「写入独立对谈笔记」两种模式。
+   - 写入成功后自动将该条想法标记为已对谈。
 
-日常在网页端或手机端微信读书阅读时，读到有感触的片段会写下想法/留言，希望趁热和人探讨或让 AI 接住话题，避免过段时间忘记。拟围绕以下方向改造：
+## 本地构建与测试
 
-1. **增量「新鲜想法」检测**：按处理游标只筛选最近新写下的想法与留言。
-2. **上下文自动拼装**：将新想法、对应原文划线、章节信息以及同划线下的公众想法（Agent API `/book/readreviews`）打包为可直接讨论的上下文。
-3. **AI 对谈与追问入口**：在 Obsidian 内针对单条新想法发起讨论、追问或剧情延伸。
-4. **对谈结果回写笔记**：将讨论整理后回写至对应书籍的 Markdown 笔记。
+```bash
+npm ci
+npm run build
+node --test tests/readingCompanion.mjs
+```
 
-## 开源协议说明
+构建产物位于 `dist/`（含 `main.js`、`manifest.json`、`style.css`）。安装到 Obsidian 插件目录 `.obsidian/plugins/reading-companion/` 时，请将 `style.css` 重命名为 `styles.css`（Obsidian 插件规范文件名）。
 
-上游项目采用 MIT License（`Copyright (c) 2021 jsonmartin`）。导入上游源码进行二次开发时，将完整保留原 `LICENSE` 文件与版权声明，并修改插件 `manifest.json` 中的 `id` 和 `name` 以区分原插件。
+插件 `manifest.json` 已使用独立身份 `id: "reading-companion"`，可与原版 `obsidian-weread-plugin` 并存，互不覆盖。
+
+## 开源协议与致谢
+
+- 上游项目：[zhaohongxuan/obsidian-weread-plugin](https://github.com/zhaohongxuan/obsidian-weread-plugin)（tag `3.8.1`，commit `2ce79bee582926bb5e39758df753c1266fee0326`）
+- 本仓库完整保留原 [LICENSE](LICENSE)（MIT License，`Copyright (c) 2021 jsonmartin`）。
+- 原上游仓库说明留档于 [UPSTREAM_README.md](UPSTREAM_README.md)。

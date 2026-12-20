@@ -1,0 +1,10 @@
+{
+	"id": "reading-companion",
+	"name": "Reading Companion",
+	"version": "0.1.0",
+	"minAppVersion": "1.7.2",
+	"description": "基于 obsidian-weread-plugin 3.8.1 二次开发的微信读书伴读插件：新鲜想法检测、上下文与公众想法拼装、AI 对谈与笔记回写。",
+	"author": "changbai002222-alt (based on hankzhao / jsonmartin)",
+	"authorUrl": "https://github.com/changbai002222-alt/reading-companion",
+	"isDesktopOnly": false
+}

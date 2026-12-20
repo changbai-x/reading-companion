@@ -1,15 +1,28 @@
-# 系统与编辑器文件
+# vscode
+.vscode 
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Don't include the compiled main.js file in the repo.
+# They should be uploaded to GitHub releases instead.
+main.js
+
+# Exclude sourcemaps
+*.map
+
+# obsidian
+data.json
+
+# Exclude macOS Finder (System Explorer) View States
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
 
-# 环境变量与凭据
-.env
-.env.*
-*.key
-*.pem
+dist
 
-# 日志与临时文件
-*.log
-*.tmp
+# Local design mockups and review output
+design-mockups/
+cr_result/
