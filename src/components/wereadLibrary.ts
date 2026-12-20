@@ -23,7 +23,7 @@ import { ReadingWallProgressCache } from '../readingWallCache';
 import type { WereadPanel, WereadTab } from './wereadPanel';
 import './wereadLibrary.css';
 
-export const WEREAD_LIBRARY_VIEW_ID = 'weread-library-view';
+export const WEREAD_LIBRARY_VIEW_ID = 'rc-weread-library-view';
 const TABS: readonly [WereadTab, string][] = [
 	['today', '今日'],
 	['bookshelf', '书架'],

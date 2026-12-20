@@ -16,8 +16,8 @@ import { setOriginalReadingIcon } from '../utils/readingActionIcon';
 import { formatNoteTimestamp } from '../utils/noteTime';
 import { createQuoteShareButton } from './quoteShareButton';
 
-export const WEREAD_TODAY_VIEW_ID = 'weread-today-view';
-export const WEREAD_REVIEW_VIEW_ID = 'weread-review-view';
+export const WEREAD_TODAY_VIEW_ID = 'rc-weread-today-view';
+export const WEREAD_REVIEW_VIEW_ID = 'rc-weread-review-view';
 export type JournalMode = 'today' | 'review';
 
 function dayKey(date: Date): string {

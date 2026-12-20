@@ -3,7 +3,7 @@ import type ApiRouter from '../api-router';
 import type WereadPlugin from '../../main';
 import { WereadBookDetailPanel } from './wereadBookDetailPanel';
 
-export const WEREAD_BOOK_DETAIL_VIEW_ID = 'weread-book-detail-view';
+export const WEREAD_BOOK_DETAIL_VIEW_ID = 'rc-weread-book-detail-view';
 
 /** Restores workspaces saved before details moved inside the library. */
 export class WereadBookDetailView extends ItemView {

@@ -8,7 +8,7 @@ import { get } from 'svelte/store';
 import type { ReadingStatsResponse, ReadingStatsResponseWithCache, ReadingStatsMode } from '../models';
 import { WereadPanel } from './wereadPanel';
 
-export const WEREAD_READING_STATS_VIEW_ID = 'weread-reading-stats-view';
+export const WEREAD_READING_STATS_VIEW_ID = 'rc-weread-reading-stats-view';
 
 // ─── 格式化工具 ───────────────────────────────────────────────────────────────
 

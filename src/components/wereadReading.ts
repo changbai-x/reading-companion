@@ -11,7 +11,7 @@ import {
 	WEREAD_PARTITION
 } from '../utils/webReaderSession';
 
-export const WEREAD_BROWSER_VIEW_ID = 'weread-reading-view';
+export const WEREAD_BROWSER_VIEW_ID = 'rc-weread-reading-view';
 const WEREAD_HOME_URL = 'https://weread.qq.com/web/shelf';
 
 type WereadViewState = {
